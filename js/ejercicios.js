@@ -60,7 +60,7 @@ function dobleElementos() { //esto esta mal, deberia ser con map!! y no funcinon
     console.log(numerosDuplicados);
 }
 
-function triangulo() { // no entiendo como pasar solo la respuesta a html sin q se arme toda una pagina
+function triangulo() { // no entiendo como pasar solo la respuesta a html sin q se arme toda una pagina YA ENTENDI dsp lo cambio
     const repite = "*";
     for (let i=0; i<5; i++) {
         document.write(`${repite.repeat(i+1)}<br>`);
@@ -85,4 +85,12 @@ function reemplazarPalabra() {
     const palabraNueva = document.getElementById('palabraNueva').value;
     const salida = document.getElementById("ejercicio8");
     salida.innerHTML = texto.replace(palabraVieja, palabraNueva);
+}
+
+function cortarTexto() {
+    let palabra = document.getElementById("palabra");
+    const num = document.getElementById("num");
+    palabra = palabra.split().map(num => num.trim());
+    const salida = document.getElementById("ejercicio9");
+    salida.innerHTML = palabra.split().map(num => num.trim());
 }
