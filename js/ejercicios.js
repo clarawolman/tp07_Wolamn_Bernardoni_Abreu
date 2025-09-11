@@ -1,22 +1,34 @@
+// EJERCICIO 1
 function calcularEdad() {
-    const fechaActual = new Date();
+    const nombre = document.getElementById('nombre').value;
+    const salida = document.getElementById("ejercicio1");
     const fechaNacimiento = new Date(document.getElementById('fecha').value);
-    const edad = fechaActual.getFullYear() - fechaNacimiento.getFullYear();
-    alert(`${document.getElementById('nombre').value} tiene ${edad} años`);
+    const hoy = new Date();
+    let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();
+    const m = hoy.getMonth() - fechaNacimiento.getMonth();
+    if (m < 0 || (m === 0 && hoy.getDate() < fechaNacimiento.getDate())) {
+        edad--;
+    }
+    const mensaje = `Hola ${nombre}, tienes ${edad} años!`;
+    salida.innerHTML = mensaje;
+    console.log(mensaje);
 }
 
+// EJERCICIO 2
 function chequearFruta() {
     let frutaUser = document.getElementById('fruta').value;
     frutaUser = frutaUser.toLowerCase();
     const frutas = ["manzana", "banana", "pera", "naranja", "uva", "kiwi", "mango", "sandía", "frutilla", "ciruela"];
+    const salida = document.getElementById("ejercicio2");
     if (frutas.includes(frutaUser)) {
-        alert(`Tenemos la fruta ${frutaUser}!`);
+        salida.innerHTML = `Tenemos la fruta ${frutaUser}!`;
     }
     else {
-        alert(`No tenemos la fruta ${frutaUser} , peldon!`);
+        salida.innerHTML = `No tenemos la fruta ${frutaUser} , peldon!`;
     }
 }
 
+// EJERCICIO 3
 function compararDatos(){
     if (10 == '10') {
         console.log('Es igual');
@@ -41,6 +53,7 @@ function compararDatos(){
 
 }
 
+// EJERCICIO 4
 function yoObjeto(){
     const ciudad = {
         nombre: document.getElementById('nombreCiudad').value,
@@ -50,23 +63,28 @@ function yoObjeto(){
     }
     console.log(ciudad)
 }
-function dobleElementos() { //esto esta mal, deberia ser con map!! y no funcinona lol
+
+// EJERCICIO 5
+function dobleElementos() {
     const numEntero = document.getElementById('numDuplicar').value;
-    let numerosDuplicados; 
-    for (const num of numEntero) {
-        const numNuevo = num*2;
-        numerosDuplicados.push(numNuevo);
-    }
-    console.log(numerosDuplicados);
+    const numeros = numEntero.split(",").map(n => n.trim());
+    const numerosDuplicados = numeros.map(num => Number(num) * 2);
+    const salida = document.getElementById("ejercicio5");
+    salida.innerHTML = `Números duplicados: ${numerosDuplicados.join(", ")}`;
 }
 
-function triangulo() { // no entiendo como pasar solo la respuesta a html sin q se arme toda una pagina YA ENTENDI dsp lo cambio
+// EJERCICIO 6
+function triangulo() {
+    let resultado = "";
     const repite = "*";
-    for (let i=0; i<5; i++) {
-        document.write(`${repite.repeat(i+1)}<br>`);
+    for (let i = 0; i < 5; i++) {
+        resultado += `${repite.repeat(i + 1)}<br>`;
     }
+    const salida = document.getElementById("ejercicio6");
+    salida.innerHTML = resultado;
 }
 
+// EJERCICIO 7
 function nombreA() {
     const texto = document.getElementById("nombreLista").value.toLowerCase();
     const nombres = texto.split(",").map(n => n.trim());
@@ -79,6 +97,7 @@ function nombreA() {
     }
 }
 
+// EJERCICIO 8
 function reemplazarPalabra() {
     let texto = document.getElementById('texto').value;
     const palabraVieja = document.getElementById('palabraVieja').value;
@@ -87,10 +106,33 @@ function reemplazarPalabra() {
     salida.innerHTML = texto.replace(palabraVieja, palabraNueva);
 }
 
-function cortarTexto() {
+// EJERCICIO 9
+function cortarTexto() { // falta este!!
     let palabra = document.getElementById("palabra");
     const num = document.getElementById("num");
     palabra = palabra.split().map(num => num.trim());
     const salida = document.getElementById("ejercicio9");
     salida.innerHTML = palabra.split().map(num => num.trim());
+}
+
+// EJERCICIO 10
+function stringSeparador() {
+    const lista = document.getElementById("lista").value.toLowerCase();
+    const cadaString = lista.split(",").map(n => n.trim());
+    const cadena = cadaString.join(" - ");
+    const salida = document.getElementById("ejercicio10");
+    salida.innerHTML = cadena;
+}
+
+// EJERCICIO 11
+function calculadora() {
+    const lista = document.getElementById("pedido").value;
+    const objetoConPrecio = lista.split(",").map(n => n.trim());
+    let total = 0;
+    for (const item of objetoConPrecio) {
+        const [nombre, precio] = item.split(":").map(n => n.trim());
+        total += parseFloat(precio);
+    }
+    const salida = document.getElementById("ejercicio11");
+    salida.innerHTML = `El total es: $${total.toFixed(2)}`;
 }

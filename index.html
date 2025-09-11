@@ -4,56 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<section>
+    <h3>EJERCICIO 1</h3>
     <p>Ingrese su nombre</p>
     <input type="text" id="nombre" placeholder="Nombre">
     <p>Ingrese su fecha de nacimiento</p>
     <input type="date" id="fecha">
-    <br>
     <button onclick="calcularEdad()">Enviar</button>
-</div>
+    <div id="ejercicio1"></div>
+</section>
+
+<section>
+    <h3>EJERCICIO 2</h3>
     <p>Ingrese la fruta que busca</p>
     <input type="text" id="fruta">
-    <br>
     <button onclick="chequearFruta(fruta)">Enviar</button>
-    
-    <br>
-    
-    <button onclick="compararDatos()">Punto 3</button>
-    <br>
+    <div id="ejercicio2"></div>
+</section> 
+
+<section>
+    <h3>EJERCICIO 3</h3>
+    <button onclick="compararDatos()">En console.log</button>
+</section> 
+
+<section>
+    <h3>EJERCICIO 4</h3>
     <p>Ingrese nombre de la ciudad</p>
     <input type="text" id="nombreCiudad">
-    <br>
     <p>Ingrese fecha de fundacion de la ciudad</p>
     <input type="date" id="fechaFundacion">
-    <br>
     <p>Ingrese poblacion de la ciudad</p>
     <input type="number" id="poblacion">
-    <br>
     <p>Ingrese extension de la ciudad</p>
-    <input type="number" id="extension">
-
-    <br>
+    <input type="number" id="extension">    
     <button onclick="yoObjeto()">Enviar</button>
-    <br>
+</section>
 
-    <p>Ingrese un número</p>
+<section>
+    <h3>EJERCICIO 5</h3>
+    <p>Ingrese un número, cada caracter de este se duplicará</p>
     <input type="number" id="numDuplicar">
-    <br>
     <button onclick="dobleElementos()">Enviar</button>
-    <br>
+    <div id="ejercicio5"></div>
+</section>
 
-    <br>
+<section>
+    <h3>EJERCICIO 6</h3>
     <button onclick="triangulo()">Triángulo *</button>
-    <br>
+    <div id="ejercicio6"></div>
+</section>
 
+<section>
+    <h3>EJERCICIO 7</h3>
     <p>Ingrese nombres separados con coma, se mostrará los que empiecen con 'A'</p>
     <input type="text" id="nombreLista">
     <button onclick="nombreA()">Enviar</button>
-    <div id="ejercicio7"></div> <!-- esto no lo termino de entender -->
+    <div id="ejercicio7"></div>
+</section>
 
-    <br>
+<section>
+    <h3>EJERCICIO 8</h3>
     <p>Ingrese un texto o frase</p>
     <input type="text" id="texto">
     <p>Ingrese la palabra de este que quiere reemplazar</p>
@@ -62,14 +75,34 @@
     <input type="text" id="palabraNueva">
     <button onclick="reemplazarPalabra()">Enviar</button>
     <div id="ejercicio8"></div>
+</section>
 
-    <br>
+<section>
+    <h3>EJERCICIO 9</h3>
     <p>Ingrese una palabra</p>
     <input type="text" id="palabra">
     <p>Ingrese un numero y se mostraran esa cantidad de caracteres</p>
     <input type="number" id="numero">
     <button onclick="cortarTexto()">Enviar</button>
     <div id="ejercicio9"></div>
+</section>
+
+<section>
+    <h3>EJERCICIO 10</h3>
+    <p>Ingrese palabras separadas por una coma</p>
+    <input type="text" id="lista">
+    <button onclick="stringSeparador()">Enviar</button>
+    <div id="ejercicio10"></div>
+</section>
+
+<section>
+    <h3>EJERCICIO 11</h3>
+    <p>Ingrese los objetos seguidos por su total, y separados por una coma.</p>
+    <p>Por ejemplo: "Pizza:15.50, Hamburguesa:8.75, Bebidas:4.25"</p>
+    <input type="text" id="pedido">
+    <button onclick="calculadora()">Enviar</button>
+    <div id="ejercicio11"></div>
+</section>
 
     <script src="./js/ejercicios.js"></script>
 </body>
